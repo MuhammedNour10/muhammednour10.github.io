@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Muhammed Nour Maama</title>
-<meta name="claude:search" content="Portfolio of a full-stack software engineer. Visitors watch three narrated project demo videos, then read about published apps, skills and contact links. Drawn like a metro map: scrolling enters a station, then each project fills the screen in its own line colour. Also known as a personal website or online CV.">
-<meta name="description" content="Full-stack software engineer. Three project demos: a dental platform with an AI agent, a psychology practice system and a truck marketplace.">
+<meta name="claude:search" content="Portfolio of a full-stack software engineer. Visitors watch six narrated project demo videos, then read about published apps, skills and contact links. Drawn like a metro map: scrolling enters a station, then each project fills the screen in its own line colour. Also known as a personal website or online CV.">
+<meta name="description" content="Full-stack software engineer. Six project demos: a dental platform with an AI agent, a psychology practice system, a truck marketplace, an AI employee for small shops, a community app and a clinic website.">
 <link rel="canonical" href="https://muhammednour10.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://muhammednour10.github.io/">
 <meta property="og:title" content="Muhammed Nour Maama, full-stack software engineer">
-<meta property="og:description" content="Three project demos: a dental platform with an AI agent, a psychology practice system and a truck marketplace.">
+<meta property="og:description" content="Six project demos, from a dental platform with an AI agent to an AI employee for small shops.">
 <meta property="og:image" content="https://muhammednour10.github.io/media/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 16h16' stroke='%230a5cff' stroke-width='8'/%3E%3Ccircle cx='19' cy='16' r='9' fill='%23fff' stroke='%23101216' stroke-width='5'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#101216,#f3f4f6);--soft:light-dark(#4a4f59,#b3b9c4);--rule:light-dark(#d9dce1,#2c323c);--red:light-dark(#e6261f,#ff5a50);--blue:light-dark(#0a5cff,#5c94ff);--green:light-dark(#008a4e,#2fc583);--gut:max(5vw,18px)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#101216,#f3f4f6);--soft:light-dark(#4a4f59,#b3b9c4);--rule:light-dark(#d9dce1,#2c323c);--red:light-dark(#e6261f,#ff5a50);--blue:light-dark(#0a5cff,#5c94ff);--green:light-dark(#008a4e,#2fc583);--violet:light-dark(#7434d6,#a98bff);--ochre:light-dark(#b87400,#e5a63a);--teal:light-dark(#00838f,#35bccb);--gut:max(5vw,18px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -46,7 +46,7 @@ nav b{font-weight:800}nav ul{display:flex;gap:4px 22px;flex-wrap:wrap}nav a{disp
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .go a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
 .go a:first-child{background:var(--ink);color:var(--bg)}.go a:hover{text-decoration:underline}
-.map{width:100%;height:auto;display:block;overflow:visible;transform-origin:53.2% 20.5%;transform:scale(calc(1 + var(--out)*.9))}
+.map{width:100%;height:auto;display:block;overflow:visible;transform-origin:53.2% 6.8%;transform:scale(calc(1 + var(--out)*.9))}
 .map text{font:800 25px Figtree,system-ui,sans-serif;fill:var(--ink)}.map .s{font-weight:500;font-size:19px;fill:var(--soft)}
 .map a:hover text:first-of-type{text-decoration:underline}
 .map path{fill:none;stroke-width:16;stroke-linecap:round;stroke-linejoin:round}.map circle{fill:var(--bg);stroke:var(--ink);stroke-width:6}
@@ -97,7 +97,7 @@ footer ul{display:grid;gap:2px}footer li a{display:inline-flex;align-items:cente
 
 @media(prefers-reduced-motion:no-preference){
 .map path{stroke-dasharray:1;animation:draw 1.3s .25s cubic-bezier(.6,0,.2,1) backwards}
-.map a{animation:pop .5s 1.25s backwards}.map a:nth-of-type(2){animation-delay:1.4s}.map a:nth-of-type(3){animation-delay:1.55s}
+.map a{animation:pop .5s 1.25s backwards}.map a:nth-of-type(2){animation-delay:1.4s}.map a:nth-of-type(3){animation-delay:1.55s}.map a:nth-of-type(4){animation-delay:1.7s}.map a:nth-of-type(5){animation-delay:1.85s}.map a:nth-of-type(6){animation-delay:2s}
 h1,.say p,.go{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}.say p{animation-delay:.12s}.go{animation-delay:.24s}
 }
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -115,21 +115,24 @@ h1,.say p,.go{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}.say p{anima
 <body>
 <main>
 <div class="deck">
-<span class="stop" id="top"></span><span class="tall"></span><span class="stop" id="dental"></span><span class="stop" id="psyreha"></span><span class="stop" id="wajjehni"></span>
+<span class="stop" id="top"></span><span class="tall"></span><span class="stop" id="dental"></span><span class="stop" id="psyreha"></span><span class="stop" id="wajjehni"></span><span class="stop" id="kader"></span><span class="stop" id="sharq"></span><span class="stop" id="mo"></span>
 <header class="scene hero">
 <div class="wrap"><nav><b>Muhammed Nour Maama</b><ul><li><a href="#dental">Projects</a></li><li><a href="#apps">Apps</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul></nav></div>
 <div class="wrap open">
 <div class="say">
 <h1>Full-stack engineer who ships complete products</h1>
-<p>I build .NET backends, Flutter and React apps, and AI agents that work on real data. Scroll to visit three of my projects, each in under a minute.</p>
+<p>I build .NET backends, Flutter and React apps, and AI agents that work on real data. Scroll to visit six of my projects, each in about a minute.</p>
 <div class="go"><a href="#dental">Watch the projects</a><a href="#contact">Contact me</a></div>
 </div>
-<svg class="map" viewBox="0 0 620 440" role="img" aria-label="Map of three projects: dental platform, PsyReha and Wajjehni">
-<path pathLength="1" d="M20 200H120L230 90H330" stroke="var(--blue)"/><path pathLength="1" d="M20 220H330" stroke="var(--green)"/><path pathLength="1" d="M20 240H120L230 350H330" stroke="var(--red)"/>
-<rect x="6" y="178" width="28" height="84" rx="14" fill="var(--bg)" stroke="var(--ink)" stroke-width="6"/>
-<a href="#dental"><circle id="gate" cx="330" cy="90" r="15"/><text x="362" y="88">Dental platform</text><text class="s" x="362" y="116">AI agent, .NET, React</text></a>
-<a href="#psyreha"><circle cx="330" cy="220" r="15"/><text x="362" y="218">PsyReha</text><text class="s" x="362" y="246">NestJS, React</text></a>
-<a href="#wajjehni"><circle cx="330" cy="350" r="15"/><text x="362" y="348">Wajjehni</text><text class="s" x="362" y="376">Flutter, .NET, AI search</text></a>
+<svg class="map" viewBox="0 0 620 440" role="img" aria-label="Map of six projects: dental platform, PsyReha, Wajjehni, Kader, Al Sharq and Dental by Mo">
+<path pathLength="1" d="M20 170H110L250 30H330" stroke="var(--blue)"/><path pathLength="1" d="M20 190H118.3L202.3 106H330" stroke="var(--green)"/><path pathLength="1" d="M20 210H126.6L154.6 182H330" stroke="var(--red)"/><path pathLength="1" d="M20 230H126.6L154.6 258H330" stroke="var(--violet)"/><path pathLength="1" d="M20 250H118.3L202.3 334H330" stroke="var(--ochre)"/><path pathLength="1" d="M20 270H110L250 410H330" stroke="var(--teal)"/>
+<rect x="6" y="148" width="28" height="144" rx="14" fill="var(--bg)" stroke="var(--ink)" stroke-width="6"/>
+<a href="#dental"><circle id="gate" cx="330" cy="30" r="15"/><text x="362" y="28">Dental platform</text><text class="s" x="362" y="55">AI agent, .NET, React</text></a>
+<a href="#psyreha"><circle cx="330" cy="106" r="15"/><text x="362" y="104">PsyReha</text><text class="s" x="362" y="131">NestJS, React</text></a>
+<a href="#wajjehni"><circle cx="330" cy="182" r="15"/><text x="362" y="180">Wajjehni</text><text class="s" x="362" y="207">Flutter, .NET, AI search</text></a>
+<a href="#kader"><circle cx="330" cy="258" r="15"/><text x="362" y="256">Kader</text><text class="s" x="362" y="283">Claude, .NET, Python</text></a>
+<a href="#sharq"><circle cx="330" cy="334" r="15"/><text x="362" y="332">Al Sharq</text><text class="s" x="362" y="359">Flutter, .NET</text></a>
+<a href="#mo"><circle cx="330" cy="410" r="15"/><text x="362" y="408">Dental by Mo</text><text class="s" x="362" y="435">Next.js, Gemini images</text></a>
 </svg>
 </div>
 </header>
@@ -147,6 +150,21 @@ h1,.say p,.go{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}.say p{anima
 <div><div class="line"></div><h2 id="wajjehni-t">Wajjehni, a marketplace for trucks and parts</h2><p>Buyers find trucks, trailers and spare parts, and drivers find the nearest repair center. I wrote most of the backend and parts of the Flutter app.</p>
 <dl class="facts"><div><dt>Search with a photo</dt><dd>An image model compares the photo with the listings and puts the closest match first.</dd></div><div><dt>Live chat</dt><dd>Buyers and sellers message each other inside the app.</dd></div><div><dt>Built with</dt><dd>Flutter, .NET 8, PostgreSQL, Redis, Python</dd></div></dl></div>
 <div class="screen"><video controls playsinline muted preload="none" poster="media/wajjehni.jpg" src="media/wajjehni.mp4" aria-label="Demo video, 45 seconds"></video><button class="sound" type="button">Play with sound</button></div>
+</div></article>
+<article class="scene work" style="--c:#5a27b0" aria-labelledby="kader-t"><div class="wrap">
+<div><div class="line"></div><h2 id="kader-t">Kader, an AI employee for small shops</h2><p>The owner describes the business in a chat, and an AI employee starts answering customers and taking orders. I built the Claude onboarding and the accounts, security and usage limits in the backend.</p>
+<dl class="facts"><div><dt>Setup in a chat</dt><dd>Claude asks what is missing and writes a job description for the owner to approve.</dd></div><div><dt>Asks before it promises</dt><dd>A discount request goes to the owner first, then the customer gets the answer.</dd></div><div><dt>Built with</dt><dd>.NET 8, Python, LangGraph, React, PostgreSQL, Claude</dd></div></dl></div>
+<div class="screen"><video controls playsinline muted preload="none" poster="media/kader.jpg" src="media/kader.mp4" aria-label="Demo video, 61 seconds"></video><button class="sound" type="button">Play with sound</button></div>
+</div></article>
+<article class="scene work" style="--c:#835300" aria-labelledby="sharq-t"><div class="wrap">
+<div><div class="line"></div><h2 id="sharq-t">Al Sharq, an app for youth communities</h2><p>Members share ideas, vote on them and follow their local group. I built the voting, the grouped notifications and the rewards, and made the app faster.</p>
+<dl class="facts"><div><dt>Voting on ideas</dt><dd>A member confirms a choice and the live result updates.</dd></div><div><dt>Fewer notifications</dt><dd>Similar ones arrive together as one.</dd></div><div><dt>Built with</dt><dd>Flutter, .NET, PostgreSQL</dd></div></dl></div>
+<div class="screen"><video controls playsinline muted preload="none" poster="media/sharq.jpg" src="media/sharq.mp4" aria-label="Demo video, 58 seconds"></video><button class="sound" type="button">Play with sound</button></div>
+</div></article>
+<article class="scene work" style="--c:#00626d" aria-labelledby="mo-t"><div class="wrap">
+<div><div class="line"></div><h2 id="mo-t">Dental by&nbsp;Mo, a clinic website with a smile preview</h2><p>The website of a dental clinic in Istanbul, in English, Turkish and Arabic. I built its AI preview, which shows visitors a treatment on their own photo.</p>
+<dl class="facts"><div><dt>Only the teeth change</dt><dd>The AI is told to keep the same face, light and pose.</dd></div><div><dt>A prompt for each treatment</dt><dd>Veneers, zirconia, gap closure and alignment each have their own.</dd></div><div><dt>Built with</dt><dd>Next.js, Node.js, PostgreSQL, Google Gemini</dd></div></dl></div>
+<div class="screen"><video controls playsinline muted preload="none" poster="media/mo.jpg" src="media/mo.mp4" aria-label="Demo video, 47 seconds"></video><button class="sound" type="button">Play with sound</button></div>
 </div></article>
 <section class="apps" id="apps"><div class="wrap">
 <h2>Published apps with daily users</h2>
@@ -181,9 +199,9 @@ h1,.say p,.go{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}.say p{anima
 <footer id="contact"><div class="wrap">
 <div><h2>Let's talk</h2><p>I am based in Gaziantep, Turkey.</p></div>
 <ul><li><a href="mailto:muhammedmame03@gmail.com">muhammedmame03@gmail.com</a></li><li><a href="https://www.linkedin.com/in/muhammed-nour-075620287/">LinkedIn</a></li><li><a href="https://github.com/MuhammedNour10">GitHub</a></li></ul>
-<p class="note">The videos use fictional data. Download and user numbers are approximate. Photo credits are at the end of the Wajjehni video.</p>
+<p class="note">The videos use fictional data, and the portrait in the Dental by Mo video is AI-generated. Download and user numbers are approximate. Photo credits are at the end of the Wajjehni video.</p>
 </div></footer>
-<div class="rail" role="navigation" aria-label="Projects"><i></i><a href="#top" aria-label="Start"></a><a href="#dental" aria-label="Dental platform"></a><a href="#psyreha" aria-label="PsyReha"></a><a href="#wajjehni" aria-label="Wajjehni"></a></div>
+<div class="rail" role="navigation" aria-label="Projects"><i></i><a href="#top" aria-label="Start"></a><a href="#dental" aria-label="Dental platform"></a><a href="#psyreha" aria-label="PsyReha"></a><a href="#wajjehni" aria-label="Wajjehni"></a><a href="#kader" aria-label="Kader"></a><a href="#sharq" aria-label="Al Sharq"></a><a href="#mo" aria-label="Dental by Mo"></a></div>
 <script>
 {
 const $$=q=>[...document.querySelectorAll(q)], root=document.documentElement;
