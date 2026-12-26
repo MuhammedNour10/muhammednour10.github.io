@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Muhammed Nour Maama</title>
-<meta name="claude:search" content="Portfolio of a full-stack software engineer. Visitors watch six narrated project demo videos, then read about published apps, skills and contact links. Drawn like a metro map: scrolling enters a station, then each project fills the screen in its own line colour. Also known as a personal website or online CV.">
-<meta name="description" content="Full-stack software engineer. Six project demos: a dental platform with an AI agent, a psychology practice system, a truck marketplace, an AI employee for small shops, a community app and a clinic website.">
+<meta name="claude:search" content="Portfolio of a full-stack software engineer. Visitors watch six narrated project demo videos, then read about published apps, skills and contact links. Drawn like a metro map: scrolling enters a station, then each project fills the screen in the colours and artwork of its own brand. Also known as a personal website or online CV.">
+<meta name="description" content="Full-stack software engineer. Six project demos: an AI employee for small shops, a truck marketplace, a community app, a clinic website with an AI smile preview, a dental platform with an AI agent and a psychology practice system.">
 <link rel="canonical" href="https://muhammednour10.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://muhammednour10.github.io/">
 <meta property="og:title" content="Muhammed Nour Maama, full-stack software engineer">
-<meta property="og:description" content="Six project demos, from a dental platform with an AI agent to an AI employee for small shops.">
+<meta property="og:description" content="Six project demos, from an AI employee for small shops to a dental platform with an AI agent.">
 <meta property="og:image" content="https://muhammednour10.github.io/media/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 16h16' stroke='%230a5cff' stroke-width='8'/%3E%3Ccircle cx='19' cy='16' r='9' fill='%23fff' stroke='%23101216' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 16h16' stroke='%2310a372' stroke-width='8'/%3E%3Ccircle cx='19' cy='16' r='9' fill='%23fff' stroke='%23101216' stroke-width='5'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#101216,#f3f4f6);--soft:light-dark(#4a4f59,#b3b9c4);--rule:light-dark(#d9dce1,#2c323c);--red:light-dark(#e6261f,#ff5a50);--blue:light-dark(#0a5cff,#5c94ff);--green:light-dark(#008a4e,#2fc583);--violet:light-dark(#7434d6,#a98bff);--ochre:light-dark(#b87400,#e5a63a);--teal:light-dark(#00838f,#35bccb);--gut:max(5vw,18px)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#101216,#f3f4f6);--soft:light-dark(#4a4f59,#b3b9c4);--rule:light-dark(#d9dce1,#2c323c);--kader:light-dark(#10a372,#3fd39c);--wajjehni:light-dark(#e08a00,#f5a524);--sharq:light-dark(#8e1e3c,#d9587a);--mo:light-dark(#988562,#cbb68c);--dental:light-dark(#4b4fc4,#8f93f2);--psyreha:light-dark(#7fae9a,#b4d6c6);--gut:max(5vw,18px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -51,22 +51,33 @@ nav b{font-weight:800}nav ul{display:flex;gap:4px 22px;flex-wrap:wrap}nav a{disp
 .map a:hover text:first-of-type{text-decoration:underline}
 .map path{fill:none;stroke-width:16;stroke-linecap:round;stroke-linejoin:round}.map circle{fill:var(--bg);stroke:var(--ink);stroke-width:6}
 
-.work{background:var(--c);color:#fff;align-items:center;perspective:1400px}
+.work{--t:#fff;background:var(--wash) var(--c);color:var(--t);align-items:center;perspective:1400px}
 .work .wrap{display:grid;grid-template-columns:minmax(0,4.4fr) minmax(0,7.6fr);gap:clamp(20px,3.6vw,60px);align-items:center;padding-block:24px}
+.work .wrap{position:relative}
+.art{position:absolute;inset:0;pointer-events:none;-webkit-mask:linear-gradient(90deg,#0002 30%,#000 50%);mask:linear-gradient(90deg,#0002 30%,#000 50%)}
+.art img{position:absolute;right:var(--x,-3vw);top:50%;height:var(--h,122vh);width:auto;max-width:none;opacity:var(--o);transform:translateY(calc(-50% + (1 - var(--p))*160px))}
+.kader{--c:#0f2e26;--wash:radial-gradient(90% 110% at 88% 0,#1a6b52,#0000 70%);--k:#5ee6ae;--logo:url(media/brand/kader.svg);--node:#0d1f1a;--o:.2}
+.wajjehni{--c:#1c2450;--wash:radial-gradient(90% 110% at 88% 100%,#40509f,#0000 70%);--k:#f7ab33;--logo:url(media/brand/wajjehni.webp);--node:#2b3160;--o:.17;--h:135vh;--x:-12vw}
+.sharq{--c:#560d1f;--wash:radial-gradient(90% 110% at 88% 0,#97213f,#0000 70%);--k:#eac675;--logo:url(media/brand/sharq.svg);--node:#6b1229;--o:.13;--h:150vh;--x:-14vw}
+.sharq::before{content:"";position:absolute;inset:auto 0 0;height:44px;background:url(media/brand/sharq-band.svg) 0 50%/auto 26px repeat-x;opacity:.35}
+.mo{--t:#01332f;--c:#f1eae0;--wash:radial-gradient(90% 110% at 88% 0,#fffdf9,#0000 70%);--k:#6f5f43;--logo:url(media/brand/mo.svg);--node:#fcfbf9;--o:.42;--h:128vh}
+.dental{--c:#3a3eae;--wash:radial-gradient(90% 110% at 88% 100%,#575be0,#0000 70%);--k:#cfd1ff;--logo:url(media/brand/dental.svg);--node:#1c2342;--o:.2}
+.psyreha{--t:#173b34;--c:#e3ece6;--wash:radial-gradient(90% 110% at 12% 0,#fffefa,#0000 75%);--k:#28664e;--logo:url(media/brand/psyreha.svg);--node:#fffefa;--o:.5;--x:0px;--h:118vh}
 .work p{margin-top:16px;max-width:36em}
-.line{height:14px;margin-bottom:34px;position:relative;margin-left:-50vw;width:calc(50vw + 26px);background:#fff;border-radius:0 99px 99px 0;transform-origin:0 50%;transform:translateX(calc((1 - var(--a))*-260px))}
-.line::after{content:"";position:absolute;right:-12px;top:-11px;width:36px;height:36px;border-radius:50%;background:var(--c);border:6px solid #fff}
+.line{height:14px;margin-block:27px 45px;position:relative;margin-left:-50vw;width:calc(50vw + 26px);background:var(--k);border-radius:0 99px 99px 0;transform-origin:0 50%;transform:translateX(calc((1 - var(--a))*-260px))}
+.line::after{content:"";position:absolute;right:-34px;top:50%;width:68px;height:68px;margin-top:-34px;border-radius:50%;background:var(--logo) 50%/var(--ls,58%) no-repeat var(--node);border:6px solid var(--k)}
+.kader{--ls:38%}.sharq{--ls:76%}.mo{--ls:86%}.wajjehni{--ls:74%}.dental{--ls:104%}.psyreha{--ls:82%}
 .work .wrap{--a:clamp(0,(var(--p) - .12)*1.25,1);--b:clamp(0,(var(--p) - .2)*1.35,1);--d:clamp(0,(var(--p) - .35)*1.6,1)}
 .work h2,.work p{transform:translateY(calc((1 - var(--b))*70px));opacity:var(--b)}
 .facts{display:grid;gap:12px;margin-top:24px;transform:translateY(calc((1 - var(--d))*70px));opacity:var(--d)}
-.facts div{border-top:1px solid #ffffff59;padding-top:10px}.facts dt{font-weight:800}
+.facts div{border-top:1px solid color-mix(in srgb,var(--t) 32%,#0000);padding-top:10px}.facts dt{font-weight:800;color:var(--k)}
 .screen{position:relative;transform:translateY(calc((1 - var(--a))*140px)) rotateX(calc((1 - var(--a))*24deg)) scale(calc(.86 + var(--a)*.14));transform-origin:50% 100%}
-video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;background:#10142b;box-shadow:0 30px 70px #0006}
-.sound{position:absolute;right:16px;top:-23px;box-shadow:0 6px 18px #0004;min-height:46px;padding:0 20px;border:0;border-radius:99px;background:#fff;color:#101216;font:600 16px Figtree,system-ui,sans-serif;cursor:pointer}
+video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;background:#10142b;box-shadow:0 0 0 1px color-mix(in srgb,var(--t) 16%,#0000),0 30px 70px #0006}
+.sound{position:absolute;right:16px;top:-23px;box-shadow:0 6px 18px #0004;min-height:46px;padding:0 20px;border:0;border-radius:99px;background:var(--t);color:var(--c);font:600 16px Figtree,system-ui,sans-serif;cursor:pointer}
 .sound:hover{text-decoration:underline}.sound[hidden]{display:none}
 
 .rail{position:fixed;z-index:9;right:clamp(6px,1.2vw,22px);top:50%;transform:translateY(-50%);color:var(--ink);transition:color .3s,opacity .3s}
-.rail.on{color:#fff}.rail.off{opacity:0;pointer-events:none}
+.rail.off{opacity:0;pointer-events:none}
 .rail::before,.rail i{content:"";position:absolute;left:50%;width:6px;margin-left:-3px;border-radius:9px;background:currentColor}
 .rail::before{top:22px;bottom:22px;opacity:.3}.rail i{top:22px;height:calc((100% - 44px)*var(--go,0))}
 .rail a{position:relative;display:grid;place-items:center;width:34px;height:52px}
@@ -89,7 +100,7 @@ video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;background:#
 .skills dl{margin-top:30px;border-top:2px solid var(--ink)}
 .skills dl div{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:2px 24px;padding-block:14px;border-bottom:1px solid var(--rule)}
 .skills dt{font-weight:800}.skills dd{color:var(--soft)}
-footer{border-top:16px solid var(--red)}
+footer{border-top:16px solid var(--kader)}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 48px;align-items:end;padding-block:clamp(44px,6vw,84px)}
 footer p{color:var(--soft);margin-top:12px}
 footer ul{display:grid;gap:2px}footer li a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;overflow-wrap:anywhere}
@@ -103,11 +114,11 @@ h1,.say p,.go{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}.say p{anima
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes pop{from{opacity:0;transform:translateX(-14px)}}
 @keyframes rise{from{opacity:0;transform:translateY(46px)}}
-@media(max-width:900px){.open,.work .wrap,.two,footer .wrap{grid-template-columns:minmax(0,1fr)}.open{align-content:center}.rail{display:none}.line{margin-bottom:24px}.work p{margin-top:12px}}
-@media(max-width:900px){.work .wrap>div:first-child{display:contents}.line{order:0}.work h2{order:1;margin-top:-8px}.work p{order:2;margin-top:-12px}.screen{order:3}.facts{order:4;margin-top:0}.work .wrap{gap:20px}.screen{margin-top:10px}}
+@media(max-width:900px){.open,.work .wrap,.two,footer .wrap{grid-template-columns:minmax(0,1fr)}.open{align-content:center}.rail{display:none}.line{margin-block:20px 34px}.work p{margin-top:12px}}
+@media(max-width:900px){.work .wrap>div:first-child{display:contents}.line{order:0}.work h2{order:1;margin-top:-8px}.work p{order:2;margin-top:-12px}.screen{order:3}.facts{order:4;margin-top:0}.work .wrap{gap:20px}.screen{margin-top:10px}.art{-webkit-mask:linear-gradient(#000 8%,#0005 22%);mask:linear-gradient(#000 8%,#0005 22%)}}
 @media(max-width:600px){body{font-size:16px}h1{font-size:38px}.skills dl div{grid-template-columns:minmax(0,1fr)}video{border-radius:12px}.sound{right:12px;min-height:44px;font-size:15px;padding:0 16px}.map text{font-size:29px}.map .s{font-size:23px}.say p{margin-top:14px}.go{margin-top:20px}.facts{gap:8px}.facts div{padding-top:7px}}
-@media(min-width:901px) and (max-height:740px){.work{font-size:15px;line-height:1.45}.work .wrap{padding-block:14px}.work h2{font-size:clamp(26px,3vw,38px)}.work p{margin-top:10px}.line{margin-bottom:22px}.facts{gap:7px;margin-top:14px}.facts div{padding-top:6px}h1{font-size:clamp(38px,5vw,58px)}.say p{font-size:17px;margin-top:14px}.go{margin-top:18px}nav{padding-block:6px}.open{padding-block:4px 20px}}
-@media(max-width:600px) and (max-height:800px){.work{font-size:14.5px;line-height:1.38}.work .wrap{gap:14px;padding-block:14px}.work h2{font-size:25px;margin-top:-4px}.work p{margin-top:-6px}.line{height:10px;margin-bottom:8px}.line::after{width:28px;height:28px;top:-9px;border-width:5px}.facts{gap:5px}.facts div{padding-top:5px}h1{font-size:33px}.say p{font-size:16px;line-height:1.45}nav{padding-block:4px}.open{gap:10px;padding-block:4px 16px}.map{max-width:330px}}
+@media(min-width:901px) and (max-height:740px){.work{font-size:15px;line-height:1.45}.work .wrap{padding-block:14px}.work h2{font-size:clamp(26px,3vw,38px)}.work p{margin-top:10px}.line{margin-block:22px 34px}.line::after{width:56px;height:56px;margin-top:-28px;right:-28px;border-width:5px}.facts{gap:7px;margin-top:14px}.facts div{padding-top:6px}h1{font-size:clamp(38px,5vw,58px)}.say p{font-size:17px;margin-top:14px}.go{margin-top:18px}nav{padding-block:6px}.open{padding-block:4px 20px}}
+@media(max-width:600px) and (max-height:800px){.work{font-size:14.5px;line-height:1.38}.work .wrap{gap:14px;padding-block:14px}.work h2{font-size:25px;margin-top:-4px}.work p{margin-top:-6px}.line{height:10px;margin-block:14px 18px}.line::after{width:46px;height:46px;margin-top:-23px;right:-23px;border-width:4px}.facts{gap:5px}.facts div{padding-top:5px}h1{font-size:33px}.say p{font-size:16px;line-height:1.45}nav{padding-block:4px}.open{gap:10px;padding-block:4px 16px}.map{max-width:330px}}
 @media(max-width:600px) and (max-height:690px){.go{gap:8px}.go a{padding:0 15px;min-height:46px}.facts div:nth-child(2){display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scene{position:relative;top:0}}
 </style>
@@ -115,56 +126,56 @@ h1,.say p,.go{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}.say p{anima
 <body>
 <main>
 <div class="deck">
-<span class="stop" id="top"></span><span class="tall"></span><span class="stop" id="dental"></span><span class="stop" id="psyreha"></span><span class="stop" id="wajjehni"></span><span class="stop" id="kader"></span><span class="stop" id="sharq"></span><span class="stop" id="mo"></span>
+<span class="stop" id="top"></span><span class="tall"></span><span class="stop" id="kader"></span><span class="stop" id="wajjehni"></span><span class="stop" id="sharq"></span><span class="stop" id="mo"></span><span class="stop" id="dental"></span><span class="stop" id="psyreha"></span>
 <header class="scene hero">
-<div class="wrap"><nav><b>Muhammed Nour Maama</b><ul><li><a href="#dental">Projects</a></li><li><a href="#apps">Apps</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul></nav></div>
+<div class="wrap"><nav><b>Muhammed Nour Maama</b><ul><li><a href="#kader">Projects</a></li><li><a href="#apps">Apps</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul></nav></div>
 <div class="wrap open">
 <div class="say">
 <h1>Full-stack engineer who ships complete products</h1>
 <p>I build .NET backends, Flutter and React apps, and AI agents that work on real data. Scroll to visit six of my projects, each in about a minute.</p>
-<div class="go"><a href="#dental">Watch the projects</a><a href="#contact">Contact me</a></div>
+<div class="go"><a href="#kader">Watch the projects</a><a href="#contact">Contact me</a></div>
 </div>
-<svg class="map" viewBox="0 0 620 440" role="img" aria-label="Map of six projects: dental platform, PsyReha, Wajjehni, Kader, Al Sharq and Dental by Mo">
-<path pathLength="1" d="M20 170H110L250 30H330" stroke="var(--blue)"/><path pathLength="1" d="M20 190H118.3L202.3 106H330" stroke="var(--green)"/><path pathLength="1" d="M20 210H126.6L154.6 182H330" stroke="var(--red)"/><path pathLength="1" d="M20 230H126.6L154.6 258H330" stroke="var(--violet)"/><path pathLength="1" d="M20 250H118.3L202.3 334H330" stroke="var(--ochre)"/><path pathLength="1" d="M20 270H110L250 410H330" stroke="var(--teal)"/>
+<svg class="map" viewBox="0 0 620 440" role="img" aria-label="Map of six projects: Kader, Wajjehni, Al Sharq, Dental by Mo, dental platform and PsyReha">
+<path pathLength="1" d="M20 170H110L250 30H330" stroke="var(--kader)"/><path pathLength="1" d="M20 190H118.3L202.3 106H330" stroke="var(--wajjehni)"/><path pathLength="1" d="M20 210H126.6L154.6 182H330" stroke="var(--sharq)"/><path pathLength="1" d="M20 230H126.6L154.6 258H330" stroke="var(--mo)"/><path pathLength="1" d="M20 250H118.3L202.3 334H330" stroke="var(--dental)"/><path pathLength="1" d="M20 270H110L250 410H330" stroke="var(--psyreha)"/>
 <rect x="6" y="148" width="28" height="144" rx="14" fill="var(--bg)" stroke="var(--ink)" stroke-width="6"/>
-<a href="#dental"><circle id="gate" cx="330" cy="30" r="15"/><text x="362" y="28">Dental platform</text><text class="s" x="362" y="55">AI agent, .NET, React</text></a>
-<a href="#psyreha"><circle cx="330" cy="106" r="15"/><text x="362" y="104">PsyReha</text><text class="s" x="362" y="131">NestJS, React</text></a>
-<a href="#wajjehni"><circle cx="330" cy="182" r="15"/><text x="362" y="180">Wajjehni</text><text class="s" x="362" y="207">Flutter, .NET, AI search</text></a>
-<a href="#kader"><circle cx="330" cy="258" r="15"/><text x="362" y="256">Kader</text><text class="s" x="362" y="283">Claude, .NET, Python</text></a>
-<a href="#sharq"><circle cx="330" cy="334" r="15"/><text x="362" y="332">Al Sharq</text><text class="s" x="362" y="359">Flutter, .NET</text></a>
-<a href="#mo"><circle cx="330" cy="410" r="15"/><text x="362" y="408">Dental by Mo</text><text class="s" x="362" y="435">Next.js, Gemini images</text></a>
+<a href="#kader"><circle id="gate" cx="330" cy="30" r="15"/><text x="362" y="28">Kader</text><text class="s" x="362" y="55">Claude, .NET, Python</text></a>
+<a href="#wajjehni"><circle cx="330" cy="106" r="15"/><text x="362" y="104">Wajjehni</text><text class="s" x="362" y="131">Flutter, .NET, AI search</text></a>
+<a href="#sharq"><circle cx="330" cy="182" r="15"/><text x="362" y="180">Al Sharq</text><text class="s" x="362" y="207">Flutter, .NET</text></a>
+<a href="#mo"><circle cx="330" cy="258" r="15"/><text x="362" y="256">Dental by Mo</text><text class="s" x="362" y="283">Next.js, Gemini images</text></a>
+<a href="#dental"><circle cx="330" cy="334" r="15"/><text x="362" y="332">Dental platform</text><text class="s" x="362" y="359">AI agent, .NET, React</text></a>
+<a href="#psyreha"><circle cx="330" cy="410" r="15"/><text x="362" y="408">PsyReha</text><text class="s" x="362" y="435">NestJS, React</text></a>
 </svg>
 </div>
 </header>
-<article class="scene work" style="--c:#0a49cc" aria-labelledby="dental-t"><div class="wrap">
-<div><div class="line"></div><h2 id="dental-t">Dental clinic and lab platform</h2><p>Connects dental clinics with labs: orders, chat, patients, appointments and payments. I am the lead contributor at Anvoro Digital.</p>
-<dl class="facts"><div><dt>AI agent</dt><dd>Books appointments and tracks lab orders from a chat message.</dd></div><div><dt>Safe by design</dt><dd>It follows each user's permissions and saves only after confirmation.</dd></div><div><dt>Built with</dt><dd>.NET 10, React, PostgreSQL, Python, LangGraph</dd></div></dl></div>
-<div class="screen"><video controls playsinline muted preload="none" poster="media/dental.jpg" src="media/dental.mp4" aria-label="Demo video, 56 seconds"></video><button class="sound" type="button">Play with sound</button></div>
-</div></article>
-<article class="scene work" style="--c:#00603a" aria-labelledby="psyreha-t"><div class="wrap">
-<div><div class="line"></div><h2 id="psyreha-t">PsyReha, for a psychology practice in Germany</h2><p>Patients book online and the practice runs its day from one dashboard. I built the first version of the dashboard and API at Anvoro Digital. It is now live.</p>
-<dl class="facts"><div><dt>Online booking</dt><dd>A service, a short form and a free time. The doctor sees it in the calendar.</dd></div><div><dt>Forms and groups</dt><dd>The clinic builds its own booking forms and manages therapy groups.</dd></div><div><dt>Built with</dt><dd>NestJS, React, TypeScript, PostgreSQL</dd></div></dl></div>
-<div class="screen"><video controls playsinline muted preload="none" poster="media/psyreha.jpg" src="media/psyreha.mp4" aria-label="Demo video, 43 seconds"></video><button class="sound" type="button">Play with sound</button></div>
-</div></article>
-<article class="scene work" style="--c:#b81c16" aria-labelledby="wajjehni-t"><div class="wrap">
-<div><div class="line"></div><h2 id="wajjehni-t">Wajjehni, a marketplace for trucks and parts</h2><p>Buyers find trucks, trailers and spare parts, and drivers find the nearest repair center. I wrote most of the backend and parts of the Flutter app.</p>
-<dl class="facts"><div><dt>Search with a photo</dt><dd>An image model compares the photo with the listings and puts the closest match first.</dd></div><div><dt>Live chat</dt><dd>Buyers and sellers message each other inside the app.</dd></div><div><dt>Built with</dt><dd>Flutter, .NET 8, PostgreSQL, Redis, Python</dd></div></dl></div>
-<div class="screen"><video controls playsinline muted preload="none" poster="media/wajjehni.jpg" src="media/wajjehni.mp4" aria-label="Demo video, 45 seconds"></video><button class="sound" type="button">Play with sound</button></div>
-</div></article>
-<article class="scene work" style="--c:#5a27b0" aria-labelledby="kader-t"><div class="wrap">
+<article class="scene work kader" aria-labelledby="kader-t"><div class="art"><img src="media/brand/kader.svg" alt=""></div><div class="wrap">
 <div><div class="line"></div><h2 id="kader-t">Kader, an AI employee for small shops</h2><p>The owner describes the business in a chat, and an AI employee starts answering customers and taking orders. I built the Claude onboarding and the accounts, security and usage limits in the backend.</p>
 <dl class="facts"><div><dt>Setup in a chat</dt><dd>Claude asks what is missing and writes a job description for the owner to approve.</dd></div><div><dt>Asks before it promises</dt><dd>A discount request goes to the owner first, then the customer gets the answer.</dd></div><div><dt>Built with</dt><dd>.NET 8, Python, LangGraph, React, PostgreSQL, Claude</dd></div></dl></div>
 <div class="screen"><video controls playsinline muted preload="none" poster="media/kader.jpg" src="media/kader.mp4" aria-label="Demo video, 61 seconds"></video><button class="sound" type="button">Play with sound</button></div>
 </div></article>
-<article class="scene work" style="--c:#835300" aria-labelledby="sharq-t"><div class="wrap">
+<article class="scene work wajjehni" aria-labelledby="wajjehni-t"><div class="art"><img src="media/brand/wajjehni.webp" alt=""></div><div class="wrap">
+<div><div class="line"></div><h2 id="wajjehni-t">Wajjehni, a marketplace for trucks and parts</h2><p>Buyers find trucks, trailers and spare parts, and drivers find the nearest repair center. I wrote most of the backend and parts of the Flutter app.</p>
+<dl class="facts"><div><dt>Search with a photo</dt><dd>An image model compares the photo with the listings and puts the closest match first.</dd></div><div><dt>Live chat</dt><dd>Buyers and sellers message each other inside the app.</dd></div><div><dt>Built with</dt><dd>Flutter, .NET 8, PostgreSQL, Redis, Python</dd></div></dl></div>
+<div class="screen"><video controls playsinline muted preload="none" poster="media/wajjehni.jpg" src="media/wajjehni.mp4" aria-label="Demo video, 45 seconds"></video><button class="sound" type="button">Play with sound</button></div>
+</div></article>
+<article class="scene work sharq" aria-labelledby="sharq-t"><div class="art"><img src="media/brand/sharq.svg" alt=""></div><div class="wrap">
 <div><div class="line"></div><h2 id="sharq-t">Al Sharq, an app for youth communities</h2><p>Members share ideas, vote on them and follow their local group. I built the voting, the grouped notifications and the rewards, and made the app faster.</p>
 <dl class="facts"><div><dt>Voting on ideas</dt><dd>A member confirms a choice and the live result updates.</dd></div><div><dt>Fewer notifications</dt><dd>Similar ones arrive together as one.</dd></div><div><dt>Built with</dt><dd>Flutter, .NET, PostgreSQL</dd></div></dl></div>
 <div class="screen"><video controls playsinline muted preload="none" poster="media/sharq.jpg" src="media/sharq.mp4" aria-label="Demo video, 58 seconds"></video><button class="sound" type="button">Play with sound</button></div>
 </div></article>
-<article class="scene work" style="--c:#00626d" aria-labelledby="mo-t"><div class="wrap">
+<article class="scene work mo" aria-labelledby="mo-t"><div class="art"><img src="media/brand/mo.svg" alt=""></div><div class="wrap">
 <div><div class="line"></div><h2 id="mo-t">Dental by&nbsp;Mo, a clinic website with a smile preview</h2><p>The website of a dental clinic in Istanbul, in English, Turkish and Arabic. I built its AI preview, which shows visitors a treatment on their own photo.</p>
 <dl class="facts"><div><dt>Only the teeth change</dt><dd>The AI is told to keep the same face, light and pose.</dd></div><div><dt>A prompt for each treatment</dt><dd>Veneers, zirconia, gap closure and alignment each have their own.</dd></div><div><dt>Built with</dt><dd>Next.js, Node.js, PostgreSQL, Google Gemini</dd></div></dl></div>
 <div class="screen"><video controls playsinline muted preload="none" poster="media/mo.jpg" src="media/mo.mp4" aria-label="Demo video, 47 seconds"></video><button class="sound" type="button">Play with sound</button></div>
+</div></article>
+<article class="scene work dental" aria-labelledby="dental-t"><div class="art"><img src="media/brand/dental-mark.svg" alt=""></div><div class="wrap">
+<div><div class="line"></div><h2 id="dental-t">Dental clinic and lab platform</h2><p>Connects dental clinics with labs: orders, chat, patients, appointments and payments. I am the lead contributor at Anvoro Digital.</p>
+<dl class="facts"><div><dt>AI agent</dt><dd>Books appointments and tracks lab orders from a chat message.</dd></div><div><dt>Safe by design</dt><dd>It follows each user's permissions and saves only after confirmation.</dd></div><div><dt>Built with</dt><dd>.NET 10, React, PostgreSQL, Python, LangGraph</dd></div></dl></div>
+<div class="screen"><video controls playsinline muted preload="none" poster="media/dental.jpg" src="media/dental.mp4" aria-label="Demo video, 56 seconds"></video><button class="sound" type="button">Play with sound</button></div>
+</div></article>
+<article class="scene work psyreha" aria-labelledby="psyreha-t"><div class="art"><img src="media/brand/psyreha-week.svg" alt=""></div><div class="wrap">
+<div><div class="line"></div><h2 id="psyreha-t">PsyReha, for a psychology practice in Germany</h2><p>Patients book online and the practice runs its day from one dashboard. I built the first version of the dashboard and API at Anvoro Digital. It is now live.</p>
+<dl class="facts"><div><dt>Online booking</dt><dd>A service, a short form and a free time. The doctor sees it in the calendar.</dd></div><div><dt>Forms and groups</dt><dd>The clinic builds its own booking forms and manages therapy groups.</dd></div><div><dt>Built with</dt><dd>NestJS, React, TypeScript, PostgreSQL</dd></div></dl></div>
+<div class="screen"><video controls playsinline muted preload="none" poster="media/psyreha.jpg" src="media/psyreha.mp4" aria-label="Demo video, 43 seconds"></video><button class="sound" type="button">Play with sound</button></div>
 </div></article>
 <section class="apps" id="apps"><div class="wrap">
 <h2>Published apps with daily users</h2>
@@ -201,7 +212,7 @@ h1,.say p,.go{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}.say p{anima
 <ul><li><a href="mailto:muhammedmame03@gmail.com">muhammedmame03@gmail.com</a></li><li><a href="https://www.linkedin.com/in/muhammed-nour-075620287/">LinkedIn</a></li><li><a href="https://github.com/MuhammedNour10">GitHub</a></li></ul>
 <p class="note">The videos use fictional data, and the portrait in the Dental by Mo video is AI-generated. Download and user numbers are approximate. Photo credits are at the end of the Wajjehni video.</p>
 </div></footer>
-<div class="rail" role="navigation" aria-label="Projects"><i></i><a href="#top" aria-label="Start"></a><a href="#dental" aria-label="Dental platform"></a><a href="#psyreha" aria-label="PsyReha"></a><a href="#wajjehni" aria-label="Wajjehni"></a><a href="#kader" aria-label="Kader"></a><a href="#sharq" aria-label="Al Sharq"></a><a href="#mo" aria-label="Dental by Mo"></a></div>
+<div class="rail" role="navigation" aria-label="Projects"><i></i><a href="#top" aria-label="Start"></a><a href="#kader" aria-label="Kader"></a><a href="#wajjehni" aria-label="Wajjehni"></a><a href="#sharq" aria-label="Al Sharq"></a><a href="#mo" aria-label="Dental by Mo"></a><a href="#dental" aria-label="Dental platform"></a><a href="#psyreha" aria-label="PsyReha"></a></div>
 <script>
 {
 const $$=q=>[...document.querySelectorAll(q)], root=document.documentElement;
@@ -238,7 +249,7 @@ function paint(){
     } else { s.style.clipPath=out>0?`inset(0 round ${Math.min(28,out*90)}px)`:''; s.style.transform=out>0?`scale(${1-out*.1})`:''; }
   });
   if(!calm.matches) apps.style.setProperty('--p',clamp(came[n]*1.15-.15).toFixed(4));
-  rail.classList.toggle('on',now>0); rail.classList.toggle('off',past||calm.matches);
+  rail.style.color=now?getComputedStyle(scenes[now]).color:''; rail.classList.toggle('off',past||calm.matches);
   rail.style.setProperty('--rb',now?getComputedStyle(scenes[now]).backgroundColor:'var(--bg)');
   rail.style.setProperty('--go',clamp(came.slice(1,n).reduce((a,b)=>a+b,0)/(n-1)));
   dots.forEach((d,i)=>i===now?d.setAttribute('aria-current','true'):d.removeAttribute('aria-current'));
