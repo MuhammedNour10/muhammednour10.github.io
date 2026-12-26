@@ -32,7 +32,8 @@ h3{font-size:22px;line-height:1.2;font-weight:800}
 
 /* deck: every screen pins, the next one arrives on top of it */
 .deck{position:relative;background:#101216}
-.stop{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;pointer-events:none}
+.stop{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;scroll-snap-stop:always;pointer-events:none}
+.far{scroll-snap-align:none!important}
 .tall{position:absolute;width:0;height:100vh;height:100lvh}
 .scene{--p:1;--out:0;position:sticky;top:var(--top,0px);min-height:100vh;min-height:100lvh;padding-bottom:calc(100lvh - 100svh);display:grid;overflow:hidden;transform-origin:50% 40%}
 .scene::after{content:"";position:absolute;inset:0;background:#000;opacity:calc(var(--out)*.5);pointer-events:none}
@@ -84,7 +85,7 @@ video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;background:#
 .rail a::before{content:"";width:18px;height:18px;border-radius:50%;border:4px solid currentColor;background:var(--rb,var(--bg));transition:transform .3s}
 .rail a[aria-current]::before{transform:scale(1.35);background:currentColor}
 
-.apps{position:relative;background:#101216;color:#fff;min-height:100vh;min-height:100svh;display:grid;align-items:center;scroll-snap-align:start}
+.apps{position:relative;background:#101216;color:#fff;min-height:100vh;min-height:100svh;display:grid;align-items:center}
 .apps .wrap{padding-block:clamp(48px,7vw,96px)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4vw,56px);margin-top:32px}
 .app{display:flex;flex-direction:column}
@@ -202,7 +203,7 @@ h1,.say p,.go{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}.say p{anima
 <div><dt>Machine learning</dt><dd>TensorFlow, scikit-learn, XGBoost and U-Net. My vein detection model reached an 82% F1 score on the vein class, in a two-person project.</dd></div>
 <div><dt>Security</dt><dd>Password hashing, rotating refresh tokens, account lockout, rate limiting, role-based permissions</dd></div>
 <div><dt>Data and deployment</dt><dd>PostgreSQL, Redis, caching, database indexes, Docker, GitHub Actions, Linux</dd></div>
-<div><dt>Education</dt><dd>B.Sc. in Software Engineering, Hasan Kalyoncu University, Gaziantep (expected 2026). First place in its International Problem Solving Competition.</dd></div>
+<div><dt>Education</dt><dd>B.Sc. in Software Engineering, Hasan Kalyoncu University, Gaziantep (expected January 2027). First place in its International Problem Solving Competition.</dd></div>
 <div><dt>Languages</dt><dd>Arabic (native), English (C1), Turkish (advanced)</dd></div>
 </dl>
 </section>
@@ -216,16 +217,20 @@ h1,.say p,.go{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}.say p{anima
 <script>
 {
 const $$=q=>[...document.querySelectorAll(q)], root=document.documentElement;
-const scenes=$$('.scene'), stops=$$('.stop'), apps=document.querySelector('.apps'), gate=document.getElementById('gate');
+const scenes=$$('.scene'), stops=$$('.stop'), apps=document.querySelector('.apps'), last=document.createElement('span'), gate=document.getElementById('gate');
 const rail=document.querySelector('.rail'), dots=$$('.rail a'), videos=scenes.map(s=>s.querySelector('video'));
 const calm=matchMedia('(prefers-reduced-motion:reduce)'), touch=matchMedia('(pointer:coarse)'), tall=document.querySelector('.tall');
 const clamp=x=>Math.max(0,Math.min(1,x));
-let fits=false, ride=0, rideAt=0, lastWheel=0, lastSize=0, starts=[], vh=innerHeight, gx=0, gy=0, far=1, live=-1, queued=false;
+let fits=false, ride=0, rideAt=0, lastWheel=0, lastSize=0, lastDir=0, pushed=0, low=0, rising=0, used=false, leaving=false, away=false, starts=[], vh=innerHeight, gx=0, gy=0, far=1, live=-1, queued=false;
 
 // Where each screen starts, and where the first station sits on the hero
 function measure(){
   vh=innerHeight; let y=0;
-  scenes.forEach((s,i)=>{ const h=s.offsetHeight; s.style.setProperty('--top',Math.min(0,vh-h)+'px'); starts[i]=y; stops[i].style.top=y+'px'; y+=h; });
+  scenes.forEach((s,i)=>{ const h=s.offsetHeight; s.style.setProperty('--top',Math.min(0,vh-h)+'px'); starts[i]=y; stops[i].style.top=y+'px'; y+=h;
+    const spare=h-tall.offsetHeight; let end=stops[i].end;           // a screen taller than the phone also stops at its lower edge
+    if(spare>2&&!end){ end=stops[i].end=document.createElement('span'); end.className='stop'; stops[i].after(end); }
+    if(end){ end.hidden=spare<=2; end.style.top=starts[i]+spare+'px'; } });
+  last.className='stop'; last.style.top=y+'px'; if(!last.isConnected) stops.at(-1).after(last);   // the section after the projects is a stop too
   starts[scenes.length]=y; fits=!calm.matches&&scenes.every(s=>s.offsetHeight<=tall.offsetHeight+2);
   const hero=scenes[0], old=hero.style.cssText; hero.style.setProperty('--out',0); hero.style.transform='none';
   const a=hero.getBoundingClientRect(), b=gate.getBoundingClientRect(); hero.style.cssText=old;
@@ -238,7 +243,7 @@ function paint(){
   const came=starts.map((s,i)=>i?clamp(1-(s-y)/vh):1);          // how far screen i has arrived
   let now=0; came.forEach((c,i)=>{ if(i<n&&c>.55) now=i; });
   const past=came[n]>.55;
-  root.classList.toggle('snap',fits&&touch.matches&&y<starts[n]-2);
+  root.classList.toggle('snap',!calm.matches&&touch.matches&&!away&&(leaving||y<starts[n]-2));
   if(!calm.matches) scenes.forEach((s,i)=>{
     const p=came[i], out=came[i+1]; s.style.setProperty('--p',p.toFixed(4)); s.style.setProperty('--out',out.toFixed(4));
     s.style.opacity=out>=1&&i<n?0:1;
@@ -267,16 +272,27 @@ videos.forEach(v=>{ if(!v) return; const b=v.nextElementSibling;
 // One turn of the wheel, or one key press, travels one whole stop. Touch screens use the browser's own snapping
 function travel(dir){
   const y=scrollY, to=dir>0?starts.find(s=>s>y+4):starts.findLast(s=>s<y-4); if(to===undefined) return;
-  cancelAnimationFrame(ride); rideAt=performance.now(); const t0=rideAt, time=950;
+  cancelAnimationFrame(ride); rideAt=performance.now(); const t0=rideAt, time=800;
   const step=t=>{ const k=clamp((t-t0)/time), e=k<.5?4*k*k*k:1-Math.pow(2-2*k,3)/2; scrollTo({top:y+(to-y)*e,behavior:'instant'}); ride=k<1?requestAnimationFrame(step):0; };
   ride=requestAnimationFrame(step);
 }
+// Chrome can miss a stop after a hard flick, so while a finger is down only the screens next to this one are stops
+const reach=(a,b)=>$$('.stop').forEach(e=>{ const y=e.offsetTop; e.classList.toggle('far',y<a||y>b); });
+addEventListener('touchstart',e=>{ if(calm.matches||e.touches.length>1) return; const y=scrollY; away=false; leaving=y<starts[scenes.length]-4; paint(); reach(starts.findLast(s=>s<y-4)??0,starts.find(s=>s>y+4)??Infinity); },{passive:true});
+for(const n of ['click','keydown','wheel']) addEventListener(n,()=>{ away=true; leaving=false; paint(); reach(0,Infinity); },{capture:true,passive:true});
 const inDeck=dir=>fits&&!touch.matches&&(dir>0?scrollY<starts[scenes.length]-4:scrollY<=starts[scenes.length]+4&&scrollY>4);
 addEventListener('wheel',e=>{
-  const d=e.deltaY; if(e.ctrlKey||Math.abs(d)<=Math.abs(e.deltaX)||!(ride||inDeck(Math.sign(d)))) return;
-  e.preventDefault(); const t=performance.now(), size=Math.abs(d);
-  const gap=t-lastWheel>160, fresh=gap||size>lastSize*2||t-rideAt>2400&&size>30; lastWheel=t; lastSize=gap?size:lastSize*.7+size*.3;   // ignore a trackpad's leftover momentum
-  if(!ride&&fresh&&size>3) travel(Math.sign(d));
+  const d=e.deltaY*(e.deltaMode?33:1), dir=Math.sign(d), size=Math.abs(d); if(e.ctrlKey||size<=Math.abs(e.deltaX)||!(ride||inDeck(dir))) return;
+  e.preventDefault(); const t=performance.now(), since=t-rideAt, fresh=()=>{ pushed=0; low=size; rising=0; used=false; };
+  // A trackpad keeps sending fading leftovers after the fingers lift: only a pause, a turn or a clear rise is a new push
+  if(t-lastWheel>140||dir!==lastDir) fresh();
+  else if(used){
+    if(since<450) low=size;
+    else if(size>low*1.5+4){ if(++rising>1) fresh(); }
+    else { rising=0; low=Math.min(low,size); if(!ride&&size>=60&&size===lastSize&&since>900) fresh(); }   // a mouse wheel that keeps turning
+  }
+  lastWheel=t; lastDir=dir; lastSize=size; pushed+=size;
+  if(!ride&&!used&&pushed>=4){ used=true; travel(dir); }
 },{passive:false});
 addEventListener('keydown',e=>{
   if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('video,button,a')&&e.key===' '||e.target.closest('video')) return;
