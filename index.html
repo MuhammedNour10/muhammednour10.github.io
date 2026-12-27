@@ -32,8 +32,8 @@ h3{font-size:22px;line-height:1.2;font-weight:800}
 
 /* deck: every screen pins, the next one arrives on top of it */
 .deck{position:relative;background:#101216}
-.stop{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;scroll-snap-stop:always;pointer-events:none}
-.far{scroll-snap-align:none!important}
+.stop{position:absolute;left:0;width:1px;height:1px;pointer-events:none}
+.last{scroll-snap-align:start;scroll-snap-stop:always}
 .tall{position:absolute;width:0;height:100vh;height:100lvh}
 .scene{--p:1;--out:0;position:sticky;top:var(--top,0px);min-height:100vh;min-height:100lvh;padding-bottom:calc(100lvh - 100svh);display:grid;overflow:hidden;transform-origin:50% 40%}
 .scene::after{content:"";position:absolute;inset:0;background:#000;opacity:calc(var(--out)*.5);pointer-events:none}
@@ -76,6 +76,11 @@ nav b{font-weight:800}nav ul{display:flex;gap:4px 22px;flex-wrap:wrap}nav a{disp
 video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;background:#10142b;box-shadow:0 0 0 1px color-mix(in srgb,var(--t) 16%,#0000),0 30px 70px #0006}
 .sound{position:absolute;right:16px;top:-23px;box-shadow:0 6px 18px #0004;min-height:46px;padding:0 20px;border:0;border-radius:99px;background:var(--t);color:var(--c);font:600 16px Figtree,system-ui,sans-serif;cursor:pointer}
 .sound:hover{text-decoration:underline}.sound[hidden]{display:none}
+
+/* phones: screens rest fully drawn, and the script hands every move to the graphics chip */
+@media(pointer:coarse){.scene.scene{will-change:transform;--p:1!important;--out:0!important}.work{perspective:none}.work .wrap{--a:1;--b:1;--d:1}.work h2,.work p,.facts,.screen,.map,.say{transform:none}
+.screen,.sound,video{will-change:transform}.sound{z-index:2;transition:opacity .25s}.riding .sound{opacity:0;transition:none}.swipes .scene{touch-action:pan-x pinch-zoom}}
+.disc{position:fixed;width:320px;height:320px;margin:-160px;border-radius:50%;background:#0f2e26;visibility:hidden;pointer-events:none}
 
 .rail{position:fixed;z-index:9;right:clamp(6px,1.2vw,22px);top:50%;transform:translateY(-50%);color:var(--ink);transition:color .3s,opacity .3s}
 .rail.off{opacity:0;pointer-events:none}
@@ -221,65 +226,124 @@ const scenes=$$('.scene'), stops=$$('.stop'), apps=document.querySelector('.apps
 const rail=document.querySelector('.rail'), dots=$$('.rail a'), videos=scenes.map(s=>s.querySelector('video'));
 const calm=matchMedia('(prefers-reduced-motion:reduce)'), touch=matchMedia('(pointer:coarse)'), tall=document.querySelector('.tall');
 const clamp=x=>Math.max(0,Math.min(1,x));
-let fits=false, ride=0, rideAt=0, lastWheel=0, lastSize=0, lastDir=0, pushed=0, low=0, rising=0, used=false, leaving=false, away=false, starts=[], vh=innerHeight, gx=0, gy=0, far=1, live=-1, queued=false;
+let fits=false, ride=0, rideAt=0, lastWheel=0, lastSize=0, lastDir=0, pushed=0, low=0, rising=0, used=false, below=false, next=0, rests=[], tint=-1, starts=[], vh=innerHeight, gx=0, gy=0, far=1, live=-1, queued=false;
 
+// A screen stays still from the first moment; only one taller than the phone slides to its lower edge before it stops
+const pin=h=>h>tall.offsetHeight+32?Math.min(0,vh-h):0;
 // Where each screen starts, and where the first station sits on the hero
 function measure(){
-  vh=innerHeight; let y=0;
-  scenes.forEach((s,i)=>{ const h=s.offsetHeight; s.style.setProperty('--top',Math.min(0,vh-h)+'px'); starts[i]=y; stops[i].style.top=y+'px'; y+=h;
-    const spare=h-tall.offsetHeight; let end=stops[i].end;           // a screen taller than the phone also stops at its lower edge
-    if(spare>2&&!end){ end=stops[i].end=document.createElement('span'); end.className='stop'; stops[i].after(end); }
-    if(end){ end.hidden=spare<=2; end.style.top=starts[i]+spare+'px'; } });
-  last.className='stop'; last.style.top=y+'px'; if(!last.isConnected) stops.at(-1).after(last);   // the section after the projects is a stop too
+  const was=touch.matches&&!ride?starts.findIndex(v=>Math.abs(v-scrollY)<4):-1;
+  vh=innerHeight; rests=[]; let y=0;
+  scenes.forEach((s,i)=>{ const h=s.offsetHeight; s.style.setProperty('--top',pin(h)+'px'); starts[i]=y; stops[i].style.top=y+'px'; y+=h;
+    rests.push(starts[i]); if(h-tall.offsetHeight>32) rests.push(starts[i]+h-tall.offsetHeight); });   // a screen taller than the phone also rests at its lower edge
+  last.className='stop last'; last.style.top=y+'px'; if(!last.isConnected) stops.at(-1).after(last); rests.push(y);
   starts[scenes.length]=y; fits=!calm.matches&&scenes.every(s=>s.offsetHeight<=tall.offsetHeight+2);
   const hero=scenes[0], old=hero.style.cssText; hero.style.setProperty('--out',0); hero.style.transform='none';
   const a=hero.getBoundingClientRect(), b=gate.getBoundingClientRect(); hero.style.cssText=old;
-  gx=b.left+b.width/2-a.left; gy=b.top+b.height/2-a.top+Math.min(0,vh-a.height);
+  gx=b.left+b.width/2-a.left; gy=b.top+b.height/2-a.top+pin(a.height);
   far=Math.hypot(Math.max(gx,innerWidth-gx),Math.max(gy,Math.max(vh,scenes[1].offsetHeight)-gy))+20;
-  paint();
+  if(was>0&&Math.abs(starts[was]-scrollY)>1) scrollTo({top:starts[was],behavior:'instant'});   // the phone was turned
+  scenes.forEach(s=>{ s.at=''; }); paint();
 }
 function paint(){
-  queued=false; const y=scrollY, n=scenes.length;
+  queued=false; const y=scrollY, n=scenes.length, phone=touch.matches;
   const came=starts.map((s,i)=>i?clamp(1-(s-y)/vh):1);          // how far screen i has arrived
   let now=0; came.forEach((c,i)=>{ if(i<n&&c>.55) now=i; });
   const past=came[n]>.55;
-  root.classList.toggle('snap',!calm.matches&&touch.matches&&!away&&(leaving||y<starts[n]-2));
-  if(!calm.matches) scenes.forEach((s,i)=>{
-    const p=came[i], out=came[i+1]; s.style.setProperty('--p',p.toFixed(4)); s.style.setProperty('--out',out.toFixed(4));
-    s.style.opacity=out>=1&&i<n?0:1;
+  root.classList.toggle('snap',!calm.matches&&below&&y<starts[n]-2);
+  if(!calm.matches&&phone) scenes.forEach((s,i)=>{ s.style.opacity=i<n-1&&y>=starts[i+1]-2||i===n-1&&y>=starts[n]-2?0:1; });   // a covered screen must not show behind a shrinking one
+  if(!calm.matches&&!phone) scenes.forEach((s,i)=>{
+    const p=came[i], out=came[i+1]; if(s.at===p+'/'+out) return; s.at=p+'/'+out;
+    s.style.setProperty('--p',p.toFixed(4)); s.style.setProperty('--out',out.toFixed(4)); s.style.opacity=out>=1?0:1;
     if(i===0) return;
     if(i===1&&p<1){                                              // through the station
       const e=p*p*(3-2*p); s.style.transform=`translateY(${-(starts[1]-y)}px)`; s.style.clipPath=p>0?`circle(${(e*far).toFixed(1)}px at ${gx}px ${gy}px)`:'circle(0px at 0 0)';
       if(p<=0) s.style.transform='';
     } else { s.style.clipPath=out>0?`inset(0 round ${Math.min(28,out*90)}px)`:''; s.style.transform=out>0?`scale(${1-out*.1})`:''; }
   });
-  if(!calm.matches) apps.style.setProperty('--p',clamp(came[n]*1.15-.15).toFixed(4));
-  rail.style.color=now?getComputedStyle(scenes[now]).color:''; rail.classList.toggle('off',past||calm.matches);
-  rail.style.setProperty('--rb',now?getComputedStyle(scenes[now]).backgroundColor:'var(--bg)');
+  if(!calm.matches&&!phone) apps.style.setProperty('--p',clamp(came[n]*1.15-.15).toFixed(4));
+  rail.classList.toggle('off',past||calm.matches);
+  if(now!==tint){ tint=now; const c=getComputedStyle(scenes[now]); rail.style.color=now?c.color:''; rail.style.setProperty('--rb',now?c.backgroundColor:'var(--bg)'); }
   rail.style.setProperty('--go',clamp(came.slice(1,n).reduce((a,b)=>a+b,0)/(n-1)));
   dots.forEach((d,i)=>i===now?d.setAttribute('aria-current','true'):d.removeAttribute('aria-current'));
-  const next=past||calm.matches?0:now; if(next!==live){ live=next; play(); }
+  const show=past||calm.matches?0:now; if(show!==live&&!(ride&&phone)){ live=show; play(); }   // on phones a video starts once the screen rests
 }
 // The project on screen plays quietly; the button starts it again with its narration
 const held=new Set();
 function play(){ videos.forEach((v,i)=>{ if(!v) return; if(i===live){ if(!held.has(v)) v.play().catch(()=>{}); } else if(!v.paused){ v.auto=true; v.pause(); } }); }
 videos.forEach(v=>{ if(!v) return; const b=v.nextElementSibling;
+  if(touch.matches){ v.style.background=`#10142b url(${v.getAttribute('poster')}) 50%/cover`; v.controls=false; for(const x of [v,b]) x.addEventListener('click',()=>{ v.controls=true; }); }   // iPhones cover a playing video with its controls until it is tapped
   v.addEventListener('pause',()=>{ if(v.auto) v.auto=false; else if(!v.ended) held.add(v); });
   v.addEventListener('play',()=>held.delete(v)); v.addEventListener('ended',()=>held.add(v));
   v.addEventListener('volumechange',()=>{ b.hidden=!v.muted; });
   b.addEventListener('click',()=>{ v.muted=false; v.currentTime=0; v.play().catch(()=>{}); v.focus({preventScroll:true}); });
 });
-// One turn of the wheel, or one key press, travels one whole stop. Touch screens use the browser's own snapping
-function travel(dir){
-  const y=scrollY, to=dir>0?starts.find(s=>s>y+4):starts.findLast(s=>s<y-4); if(to===undefined) return;
-  cancelAnimationFrame(ride); rideAt=performance.now(); const t0=rideAt, time=800;
-  const step=t=>{ const k=clamp((t-t0)/time), e=k<.5?4*k*k*k:1-Math.pow(2-2*k,3)/2; scrollTo({top:y+(to-y)*e,behavior:'instant'}); ride=k<1?requestAnimationFrame(step):0; };
+// One turn of the wheel, one key press or one swipe travels one whole stop
+function travel(dir){ const y=scrollY, to=dir>0?rests.find(s=>s>y+4):rests.findLast(s=>s<y-4); if(to!==undefined) (touch.matches?slide:glide)(to); }
+function rest(){ ride=0; root.classList.remove('riding'); paint(); if(next){ const d=next; next=0; travel(d); } }
+function glide(to){
+  cancelAnimationFrame(ride); const y=Math.round(scrollY), time=touch.matches?400:800; let gone=0, before=0, first=0;
+  below=false; next=0; rideAt=performance.now();
+  const step=t=>{
+    first||=t; gone=Math.max(gone+(before?Math.min(t-before,34):0),t-first-200); before=t; const k=clamp(gone/time);   // a late frame slows the move a little instead of making it jump
+    const e=k<.5?4*k*k*k:1-Math.pow(2-2*k,3)/2;
+    scrollTo({top:Math.round(y+(to-y)*e),behavior:'instant'});
+    if(k<1){ ride=requestAnimationFrame(step); paint(); return; }
+    rest();
+  };
   ride=requestAnimationFrame(step);
 }
-// Chrome can miss a stop after a hard flick, so while a finger is down only the screens next to this one are stops
-const reach=(a,b)=>$$('.stop').forEach(e=>{ const y=e.offsetTop; e.classList.toggle('far',y<a||y>b); });
-addEventListener('touchstart',e=>{ if(calm.matches||e.touches.length>1) return; const y=scrollY; away=false; leaving=y<starts[scenes.length]-4; paint(); reach(starts.findLast(s=>s<y-4)??0,starts.find(s=>s>y+4)??Infinity); },{passive:true});
-for(const n of ['click','keydown','wheel']) addEventListener(n,()=>{ away=true; leaving=false; paint(); reach(0,Infinity); },{capture:true,passive:true});
+// Phones: the upper screen slides over the lower one, or back off it, while the page itself stands still. The scroll position changes once, at the moment the upper screen is out of sight
+const disc=document.createElement('i'); disc.className='disc'; scenes[0].after(disc); root.classList.toggle('swipes',!calm.matches);
+const on=y=>starts.findLastIndex(s=>s<=y+4);
+// Draw the first frame, then move
+const run=all=>{ all.forEach(a=>a.pause()); requestAnimationFrame(()=>requestAnimationFrame(()=>all.forEach(a=>a.play()))); return Promise.all(all.map(a=>a.finished)).catch(()=>{}); };
+// Between the hero and the first project: a disc grows out of the station until it fills the screen, the page changes behind it, and the project fades in
+async function station(down,to){
+  const [hero,first]=scenes, all=[], act=(e,a,b,duration,easing)=>{ const x=e.animate(down?[a,b]:[b,a],{duration,easing,fill:'both'}); x.pause(); all.push(x); return x; };
+  disc.style.cssText=`left:${gx}px;top:${gy}px;visibility:visible`; hero.style.opacity=1;
+  const grow=()=>[act(disc,{transform:'scale(.01)'},{transform:`scale(${far/150})`},600,'cubic-bezier(.5,0,.4,1)'),act(hero.querySelector('.map'),{transform:'none'},{transform:'scale(1.7)'},600,'ease-in-out'),act(hero.querySelector('.say'),{transform:'none',opacity:1},{transform:'translateX(-60px)',opacity:0},600,'ease-in-out')];
+  const show=()=>[act(first,{opacity:0},{opacity:1},400,'ease-out')];
+  const a=down?grow():show(), b=down?show():grow();
+  await run(a); scrollTo({top:to,behavior:'instant'}); paint(); hero.style.opacity=1; await run(b);
+  disc.style.visibility='hidden'; all.forEach(x=>x.cancel()); rest();
+}
+function slide(to){
+  const y=scrollY, down=to>y, top=on(down?to:y), under=on(down?y:to), n=scenes.length; if(top===under) return glide(to);
+  const high=Math.max(y,to), low=Math.min(y,to), away=`translateY(${starts[top]-low}px)`, all=[], ease='cubic-bezier(.45,0,.12,1)';
+  const play=(e,frames,o)=>all.push(e.animate(down?frames:frames.map(f=>f.offset===undefined?f:{...f,offset:1-f.offset}).reverse(),{duration:1000,easing:ease,fill:'both',...o}));
+  const move=(e,a,b,o)=>play(e,[a,b],o);
+  const enter=(e,from,delay)=>e&&all.push(e.animate([{transform:from,opacity:0},{transform:'none',opacity:1}],{duration:600,delay,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}));
+  below=false; next=0; ride=1; rideAt=performance.now(); root.classList.add('riding'); const v=videos[live]; if(v&&!v.paused){ v.auto=true; v.pause(); } live=-1;
+  const upper=scenes[top], lower=scenes[under], q=(s,c)=>s.querySelector(c);
+  if(top===1&&under===0) return station(down,to);
+  if(down){ scrollTo({top:to,behavior:'instant'}); paint(); } lower.style.opacity=1;
+  move(upper||apps,{transform:away},{transform:'none'});
+  move(lower,{transform:'none'},{transform:'scale(.92)'}); move(lower,{opacity:0},{opacity:.5},{pseudoElement:'::after'});
+  if(down&&upper) [['.line','translateX(-160px)',300],['h2','translateY(40px)',250],['p','translateY(40px)',300],['.screen','translateY(60px)',330],['.facts','translateY(40px)',390]].forEach(([c,from,delay])=>enter(q(upper,c),from,delay));
+  run(all).then(()=>{ if(!down) scrollTo({top:to,behavior:'instant'}); all.forEach(a=>a.cancel()); rest(); });
+}
+// On phones the page takes the swipe over: one swipe, one second, one project. Below the projects scrolling is the phone's own
+let swipe=null;
+const mine=dir=>{ const y=scrollY, end=starts[scenes.length]; return ride||(dir>0?y<end-4:y>4&&y<=end+4); };
+addEventListener('touchstart',e=>{
+  const t=e.touches[0]; swipe=calm.matches||e.touches.length>1?null:{x:t.clientX,y:t.clientY,on:false,done:false};
+  below=!calm.matches&&!ride&&scrollY>starts[scenes.length]+4;
+},{passive:true});
+function drag(e){
+  if(!swipe||e.touches.length>1) return; const t=e.changedTouches[0], dx=t.clientX-swipe.x, dy=t.clientY-swipe.y, dir=dy<0?1:-1;
+  if(!swipe.on){ if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>6||dy&&!mine(dir)||!e.cancelable&&scrollY>starts[scenes.length]-4){ swipe=null; return; } swipe.on=true; }
+  if(e.cancelable&&e.type==='touchmove') e.preventDefault(); if(swipe.done||Math.abs(dy)<14||Math.abs(dy)<Math.abs(dx)) return;
+  swipe.done=true; if(!ride){ if(mine(dir)) travel(dir); } else if(performance.now()-rideAt>650) next=dir;   // a swipe near the end of a move waits its turn
+}
+addEventListener('touchmove',drag,{passive:false}); addEventListener('touchend',drag,{passive:true});   // a very quick swipe may only show at its end
+addEventListener('click',e=>{
+  below=false; const a=e.target.closest('a[href^="#"]'), goal=a&&document.getElementById(a.getAttribute('href').slice(1)); if(!goal||!touch.matches||calm.matches) return;
+  e.preventDefault(); history.pushState(null,'',a.getAttribute('href')); if(ride) return;
+  const to=Math.min(Math.round(goal.getBoundingClientRect().top+scrollY),root.scrollHeight-innerHeight), i=goal===apps?scenes.length:stops.indexOf(goal), y=scrollY;
+  if(i>=0&&y<=starts[scenes.length]+4){ if(Math.abs(starts[i]-y)>4) slide(starts[i]); return; }
+  scrollTo({top:i>=0?starts[i]:to,behavior:'instant'}); document.body.animate([{opacity:0},{opacity:1}],{duration:450,easing:'ease-out'});   // too far to slide
+});
 const inDeck=dir=>fits&&!touch.matches&&(dir>0?scrollY<starts[scenes.length]-4:scrollY<=starts[scenes.length]+4&&scrollY>4);
 addEventListener('wheel',e=>{
   const d=e.deltaY*(e.deltaMode?33:1), dir=Math.sign(d), size=Math.abs(d); if(e.ctrlKey||size<=Math.abs(e.deltaX)||!(ride||inDeck(dir))) return;
@@ -301,7 +365,7 @@ addEventListener('keydown',e=>{
 });
 // Tabbing into a covered screen brings it back
 scenes.forEach((s,i)=>s.addEventListener('focusin',e=>{ if(e.target.matches(':focus-visible')&&Math.abs(scrollY-starts[i])>vh*.5) stops[i].scrollIntoView(); }));
-addEventListener('scroll',()=>{ if(!queued){ queued=true; requestAnimationFrame(paint); } },{passive:true});
+addEventListener('scroll',()=>{ if(!queued&&!ride){ queued=true; requestAnimationFrame(paint); } },{passive:true});
 addEventListener('resize',measure); calm.addEventListener('change',()=>location.reload());
 const watch=new ResizeObserver(measure); scenes.forEach(s=>watch.observe(s));
 document.fonts?.ready.then(measure); measure();
